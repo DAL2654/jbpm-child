@@ -42,3 +42,9 @@ jobs:
       - name: Surefire Report
         uses: kiegroup/kie-ci/.ci/actions/surefire-report@main
         if: ${{ always() }}
+      - name: Build with Maven
+        uses: kiegroup/kie-ci/.ci/actions/Activator@main
+        with:
+          name: compile
+          run: mvn clean install -Denforcer.skip=true -DskipTests -pl jbpm-case-mgmt/jbpm-case-mgmt-impl -am
+            
