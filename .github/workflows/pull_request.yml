@@ -42,3 +42,7 @@ jobs:
       - name: Surefire Report
         uses: kiegroup/kie-ci/.ci/actions/surefire-report@main
         if: ${{ always() }}
+      - name: Compiler
+        uses: kiegroup/kie-ci/.ci/actions/drools-compiler@main
+        with:
+            run: mvn clean install -Denforcer.skip=true -DskipTests -pl jbpm-case-mgmt/jbpm-case-mgmt-impl -am
