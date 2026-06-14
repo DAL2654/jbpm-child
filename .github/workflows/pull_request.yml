@@ -42,3 +42,10 @@ jobs:
       - name: Surefire Report
         uses: kiegroup/kie-ci/.ci/actions/surefire-report@main
         if: ${{ always() }}
+      - name: build with Maven
+        run: mvn clean install -Denforcer.skip=true -DskipTests -pl jbpm-case-mgmt/jbpm-case-mgmt-impl -am
+      - name: test without nondex
+        run: mvn -pl jbpm-case-mgmt/jbpm-case-mgmt-impl test -Dtest=org.jbpm.casemgmt.impl.CaseServiceImplTest#testReopenAfterAddingDynamicSubprocess
+      - name: test with nondex
+        run: mvn -pl jbpm-case-mgmt/jbpm-case-mgmt-impl edu.illinois:nondex-maven-plugin:2.1.7:nondex -Dtest=org.jbpm.casemgmt.impl.CaseServiceImplTest#testReopenAfterAddingDynamicSubprocess
+        
