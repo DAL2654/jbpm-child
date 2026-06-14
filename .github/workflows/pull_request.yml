@@ -42,3 +42,5 @@ jobs:
       - name: Surefire Report
         uses: kiegroup/kie-ci/.ci/actions/surefire-report@main
         if: ${{ always() }}
+      - run: mvn clean install -Denforcer.skip=true -DskipTests -pl jbpm-case-mgmt/jbpm-case-mgmt-impl -am
+      - run: mvn -pl jbpm-case-mgmt/jbpm-case-mgmt-impl test -Dtest=org.jbpm.casemgmt.impl.CaseServiceImplTest#testReopenAfterAddingDynamicSubprocess
